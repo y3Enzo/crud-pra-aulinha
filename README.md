@@ -1,7 +1,7 @@
 # CRUD com Flask, sqlite e Bootstrap 
 
 ## Descrição
-Este repositório serve como "template" para uma pequena aula de Flask e sqlite.
+Este repositório serve como "template" para uma pequena aula de Flask e sqlite em máquinas com Windows.
 Para preparar o projeto, faça os seguintes passos:
 1. Clone o repositório:
 ```bash
