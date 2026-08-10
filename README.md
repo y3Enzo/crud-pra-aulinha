@@ -64,6 +64,7 @@ Ao finalizar o CRUD, seu projeto deve parecer-se com isso:
 │   ├── base.html           
 │   ├── cadastrar.html
 │   ├── lista_de_usuarios.html
+│   ├── lista_de_usuarios.html
 ├── app.py                          # Código do Flask
 ├── banco.db                        # Banco de dados SQLite3
 ├── banco.py                        # Código para o banco de dados

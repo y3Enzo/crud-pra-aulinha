@@ -1,18 +1,20 @@
 {% extends 'base.html' %}
+
 {% block title %}Cadastro de Usuário{% endblock %}
-  {% block content %}
+
+{% block content %}
   <div class="container mt-5">
-      <h1>Cadastro de Usuário</h1>
-      <form method="POST">
-        <div class="mb-3">
-          <label class="form-label">Nome</label>
-          <input type="text" class="form-control" name="nome" required>
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Endereço de e-mail</label>
-          <input type="email" class="form-control" aria-describedby="emailHelp" name="email" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Cadastrar</button>
-      </form>
-    </div>
-  {% endblock %}
+    <h1 class="mb-4">Cadastro de Usuário</h1>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" class="form-control" name="nome" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Endereço de e-mail</label>
+        <input type="email" class="form-control" aria-describedby="emailHelp" name="email" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+  </div>
+{% endblock %}

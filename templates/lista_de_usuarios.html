@@ -1,36 +1,42 @@
 {% extends 'base.html' %}
+
 {% block title %}Lista de Usuários{% endblock %}
-  {% block content %}
-    {% if not usuarios %}
-      <div class="text-center py-5 my-4">
-        <h3 class="h5 fw-bold text-dark">A lista de usuários está vazia</h3>
-        <p class="text-muted mb-4">Comece adicionando seu primeiro usuário.</p>
-        <a href={{ url_for('cadastrar') }} class="btn btn-outline-primary btn-sm">Novo Usuário</a>
-      </div>
-    {% else %}
-      <h1>Lista de Usuários</h1>
-        <table class="table table-striped">
-          <thead>
+
+{% block content %}
+  {% if not usuarios %}
+    <div class="text-center py-5 my-4">
+      <h3 class="h5 fw-bold">A lista de usuários está vazia</h3>
+      <p class="text-muted mb-4">Comece adicionando seu primeiro usuário.</p>
+      <a href="{{ url_for('cadastrar') }}" class="btn btn-outline-primary btn-sm">Novo Usuário</a>
+    </div>
+  {% else %}
+    <h1 class="mb-4">Lista de Usuários</h1>
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nome</th>
+            <th scope="col">E-mail</th>
+            <th scope="col" class="text-end">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for usuario in usuarios %}
             <tr>
-              <th scope="col">ID</th>
-              <th scope="col">Nome</th>
-              <th scope="col">E-mail</th>
-              <th></th>
+              <th scope="row">{{ usuario.id }}</th>
+              <td>{{ usuario.nome }}</td>
+              <td>{{ usuario.email }}</td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-2">
+                  <a href="{{ url_for('editar_usuario', id=usuario.id) }}" class="btn btn-outline-secondary">Editar</a>
+                  <form method="POST">
+                    <button type="submit" class="btn btn-outline-danger" name="excluir" value={{ usuario.id }}>Excluir</button>
+                  </form>
+                </div>
+              </td>
             </tr>
-            </thead>
-            <tbody>
-              {% for usuario in usuarios %}
-              <tr>
-                <th scope="row">{{ usuario.id }}</th>
-                <td>{{ usuario.nome }}</td>
-                <td>{{ usuario.email }}</td>
-                <td>
-                    <form method="POST">
-                      <button type="submit" class="btn btn-danger" name="excluir" value={{ usuario.id }}>Excluir</button>
-                    </form>
-                  </td>
-                </tr>
-              {% endfor %}
-          </table>
-    {% endif %}
-  {% endblock %}
+          {% endfor %}
+        </tbody>
+      </table>
+  {% endif %}
+{% endblock %}
